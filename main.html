@@ -1,26 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kết quả sổ số</title>
-    <link rel="stylesheet" href="main.css">
-    
-</head>
-<body>
-    <div class="box-number">
-        <div class="box-top">
-            <p>Lucky Number</p>
-        </div>
-        <div class="box-bottom" >
-            <p>Dự đoán con số của bạn nằm trong khoảng từ 1 đến 10</p>
-            <div class="box-input">
-                <input type="text" placeholder="Nhâp con số mà bạn dự đoán" class="input">
-                <input type="button" class="btn" value="QUAY SỐ"> </input>
-            </div>
-        </div>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic VRP - Genetic Algorithm (GA)</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Giao nhận hàng động với GA (Multi-vehicle, Capacity)</h1>
+        <p class="subtitle">
+          Yêu cầu động xuất hiện theo thời gian thực. Khi có yêu cầu mới: ưu tiên
+          chọn xe trước, sau đó chọn vị trí chèn tối ưu vào lộ trình của xe đó.
+        </p>
+      </header>
 
+      <section class="controls">
+        <div class="control-row">
+          <button id="startBtn">Bắt đầu</button>
+          <button id="pauseBtn">Tạm dừng</button>
+          <button id="resetBtn">Làm mới</button>
+          <button id="addReqBtn">Thêm yêu cầu ngẫu nhiên</button>
+        </div>
+        <div class="control-row">
+          <label>
+            Số xe:
+            <input id="numVehicles" type="number" min="1" max="10" value="4" />
+          </label>
+          <label>
+            Tải trọng mỗi xe:
+            <input id="vehicleCapacity" type="number" min="1" max="200" value="60" />
+          </label>
+          <label>
+            Tốc độ mô phỏng:
+            <input id="simSpeed" type="range" min="0.25" max="3" step="0.25" value="1" />
+          </label>
+          <label>
+            Tần suất yêu cầu (giây):
+            <input id="reqInterval" type="number" min="1" max="20" value="5" />
+          </label>
+          <label>
+            Tự phát sinh yêu cầu
+            <input id="autoRequests" type="checkbox" checked />
+          </label>
+        </div>
+        <div class="control-row">
+          <label>
+            Tối ưu bằng GA sau mỗi yêu cầu mới
+            <input id="autoGA" type="checkbox" checked />
+          </label>
+          <label>
+            Thời lượng GA (ms):
+            <input id="gaTimeMs" type="number" min="50" max="5000" value="300" />
+          </label>
+          <label>
+            Kích thước quần thể:
+            <input id="gaPop" type="number" min="10" max="200" value="50" />
+          </label>
+        </div>
+      </section>
+
+      <main class="content">
+        <canvas id="vrpCanvas" width="980" height="600"></canvas>
+        <aside class="sidebar">
+          <div class="metrics">
+            <h3>Chỉ số</h3>
+            <div class="metric"><span>Thời gian</span><span id="simTime">0.0s</span></div>
+            <div class="metric"><span>Số yêu cầu</span><span id="numReq">0</span></div>
+            <div class="metric"><span>Đã phục vụ</span><span id="servedReq">0</span></div>
+            <div class="metric"><span>Đang chờ</span><span id="pendingReq">0</span></div>
+            <div class="metric"><span>Tổng quãng đường</span><span id="totalDist">0.0</span></div>
+          </div>
+          <div class="vehicles">
+            <h3>Xe</h3>
+            <ul id="vehicleList"></ul>
+          </div>
+          <div class="log">
+            <h3>Nhật ký</h3>
+            <pre id="log"></pre>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <p>
+          Demo minh họa: Dynamic VRP với giới hạn tải trọng, yêu cầu theo thời gian
+          thực, heuristic chọn xe trước và chèn vị trí tốt nhất, kèm GA tối ưu hóa
+          trật tự điểm dừng của từng xe.
+        </p>
+      </footer>
     </div>
+
     <script src="main.js"></script>
-</body>
-</html>
+  </body>
+  </html>
